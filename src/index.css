@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Palette: #0C2C55, #296374, #629FAD, #EDEDCE */
+
+  /* Dark Backgrounds */
+  --color-slate-950: #0C2C55;
+  --color-slate-900: #0a2547;
+  /* slightly darker #0C2C55 for depth */
+  --color-emerald-950: #0C2C55;
+  --color-emerald-900: #0a2547;
+
+  /* Primary & Secondary Accents */
+  --color-emerald-400: #629FAD;
+  --color-emerald-500: #296374;
+  --color-emerald-600: #296374;
+
+  --color-teal-400: #629FAD;
+  --color-teal-500: #296374;
+
+  --color-amber-300: #EDEDCE;
+  --color-amber-400: #EDEDCE;
+  --color-amber-500: #629FAD;
+
+  --color-blue-500: #296374;
+
+  /* Text & Light Colors */
+  --color-slate-800: #296374;
+  --color-slate-700: #296374;
+  --color-slate-600: #629FAD;
+  --color-slate-500: #629FAD;
+  --color-slate-400: #88b7c3;
+  /* transition between 629FAD and EDEDCE */
+  --color-slate-300: #b5d1d6;
+  --color-slate-100: #EDEDCE;
+
+  --color-white: #EDEDCE;
+}
+
+/* --- MINDBLOWING TEXT HOVER EFFECTS --- */
+
+/* Smooth transition for all standard text elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: text-shadow;
+}
+
+/* Headings: Animated Liquid Gradient + Intense Neon Glow */
+h1:hover,
+h2:hover,
+h3:hover,
+h4:hover {
+  background-image: linear-gradient(to right, #EDEDCE 0%, #FFB300 25%, #FF7B00 50%, #629FAD 75%, #EDEDCE 100%);
+  background-size: 300% auto;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 25px rgba(255, 179, 0, 0.8), 0 0 50px rgba(98, 159, 173, 0.6);
+  animation: textShimmer 2.5s linear infinite;
+}
+
+/* Paragraphs: Bright Neon Glow */
+p:hover {
+  color: #FFB300 !important;
+  text-shadow: 0 0 12px rgba(255, 179, 0, 0.6), 0 0 24px rgba(255, 123, 0, 0.4);
+}
+
+/* Keyframe for the liquid text color flowing effect */
+@keyframes textShimmer {
+  to {
+    background-position: 300% center;
+  }
+}
